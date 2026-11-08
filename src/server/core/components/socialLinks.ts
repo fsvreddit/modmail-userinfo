@@ -1,0 +1,50 @@
+import { SettingsValues, User } from "@devvit/web/server";
+import json2md from "json2md";
+import { compact, uniq } from "lodash";
+import { formatHeader } from "./componentHelpers.js";
+
+export enum SocialLinksSetting {
+    IncludeSocialLinks = "includeSocialLinks",
+}
+
+enum SocialLinksDisplayOption {
+    None = "Do not include",
+    DomainsOnly = "Include domains only",
+    FullDetails = "Include full details",
+}
+
+function domainFromUrl (url: string): string | undefined {
+    if (!url || url.startsWith("/")) {
+        // Reddit internal link or crosspost
+        return;
+    }
+
+    const hostname = new URL(url).hostname;
+    const trimmedHostname = hostname.startsWith("www.") ? hostname.substring(4) : hostname;
+
+    return trimmedHostname;
+}
+
+export async function getUserSocialLinks (user: User, settings: SettingsValues): Promise<json2md.DataObject[] | undefined> {
+    const [includeSocialLinks] = settings[SocialLinksSetting.IncludeSocialLinks] as SocialLinksDisplayOption[] | undefined ?? [SocialLinksDisplayOption.None];
+
+    if (includeSocialLinks === SocialLinksDisplayOption.None) {
+        return;
+    }
+
+    const socialLinks = await user.getSocialLinks();
+    if (socialLinks.length === 0) {
+        return;
+    }
+
+    const header = formatHeader("Social Links", settings);
+    if (includeSocialLinks === SocialLinksDisplayOption.DomainsOnly) {
+        return [{ p: `${header}: ${uniq(compact(socialLinks.map(link => domainFromUrl(link.outboundUrl)))).join(", ")}` }];
+    } else {
+        // Detailed output
+        return [
+            { p: `${header}:` },
+            { ul: socialLinks.map(link => `${link.title}: ${link.outboundUrl}`) },
+        ];
+    }
+}

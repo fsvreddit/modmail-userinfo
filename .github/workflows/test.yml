@@ -1,4 +1,4 @@
-name: build-test
+name: build-test-lint
 on: push
 jobs:
   build:
@@ -13,4 +13,5 @@ jobs:
       - run: npm install
       - run: npx tsc --build
       - run: npx tsc --build --clean
+      - run: npm run test
       - run: npx eslint

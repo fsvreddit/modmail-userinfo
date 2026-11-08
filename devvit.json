@@ -1,0 +1,399 @@
+{
+    "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+    "name": "modmail-userinfo",
+    "permissions": {
+        "http": {
+            "domains": [
+                "discord.com",
+                "discordapp.com"
+            ]
+        },
+        "reddit": true
+    },
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite build --watch"
+    },
+    "server": {
+        "dir": "dist/server",
+        "entry": "index.cjs"
+    },
+    "settings": {
+        "subreddit": {
+            "group_AccountAge": {
+                "type": "group",
+                "label": "Account Age",
+                "fields": {
+                    "enableAccountAge": {
+                        "type": "boolean",
+                        "label": "Include account age in output",
+                        "defaultValue": true
+                    },
+                    "accountAgeFormat": {
+                        "type": "select",
+                        "label": "Account age output format",
+                        "options": [
+                            { "value": "approximate", "label": "Approximate (e.g. 'about one year')" },
+                            { "value": "exact", "label": "Exact (e.g. '1 year 4 days')" }
+                        ],
+                        "defaultValue": "approximate",
+                        "validationEndpoint": "/internal/validators/select-field-has-option-chosen"
+                    }
+                }
+            },
+            "group_AccountKarma": {
+                "type": "group",
+                "label": "Account Karma",
+                "fields": {
+                    "enableAccountKarma": {
+                        "type": "boolean",
+                        "label": "Include sitewide karma in output",
+                        "defaultValue": true
+                    },
+                    "enableLocalKarma": {
+                        "type": "boolean",
+                        "label": "Include subreddit-specific karma in output",
+                        "defaultValue": false
+                    }
+                }
+            },
+            "group_AccountNSFW": {
+                "type": "group",
+                "label": "Account NSFW",
+                "fields": {
+                    "enableNSFWOutput": {
+                        "type": "boolean",
+                        "label": "Include a line if account is marked as NSFW",
+                        "defaultValue": true
+                    }
+                }
+            },
+            "group_AccountFlair": {
+                "type": "group",
+                "label": "Account Flair",
+                "fields": {
+                    "includeUserFlair": {
+                        "type": "boolean",
+                        "label": "Include user's flair in summary",
+                        "defaultValue": false
+                    }
+                }
+            },
+            "group_BioText": {
+                "type": "group",
+                "label": "Bio Text",
+                "fields": {
+                    "includeBioText": {
+                        "type": "boolean",
+                        "label": "Include user's bio text in summary",
+                        "defaultValue": false
+                    }
+                }
+            },
+            "group_SocialLinks": {
+                "type": "group",
+                "label": "Social Links",
+                "fields": {
+                    "includeSocialLinks": {
+                        "type": "select",
+                        "label": "Include social links in summary",
+                        "options": [
+                            { "label": "Do not include", "value": "Do not include" },
+                            { "label": "Include domains only", "value": "Include domains only" },
+                            { "label": "Include full details", "value": "Include full details" }
+                        ],
+                        "defaultValue": "Do not include",
+                        "validationEndpoint": "/internal/validators/select-field-has-option-chosen"
+                    }
+                }
+            },
+            "group_RecentSubreddits": {
+                "type": "group",
+                "label": "Recent Subreddits",
+                "fields": {
+                    "numberOfSubsToIncludeInSummary": {
+                        "type": "number",
+                        "label": "Number of subreddits to include in comment summary",
+                        "defaultValue": 10,
+                        "validationEndpoint": "/internal/validators/numeric-field-in-range-0-100"
+                    },
+                    "numberOfCommentsForSubList": {
+                        "type": "number",
+                        "label": "Number of recent comments to count subreddits over",
+                        "defaultValue": 100,
+                        "validationEndpoint": "/internal/validators/numeric-field-in-range-0-1000"
+                    },
+                    "subHistoryDisplayStyle": {
+                        "type": "select",
+                        "label": "Output style for subreddit history",
+                        "options": [
+                            { "label": "Bulleted list (one subreddit per line)", "value": "bullet" },
+                            { "label": "Single paragraph (all subreddits on one line - more compact)", "value": "singlepara" }
+                        ],
+                        "defaultValue": "singlepara",
+                        "validationEndpoint": "/internal/validators/select-field-has-option-chosen"
+                    }
+                }
+            },
+            "group_RecentSubredditContent": {
+                "type": "group",
+                "label": "Recent Subreddit Content",
+                "fields": {
+                    "enableRecentSubredditComments": {
+                        "type": "boolean",
+                        "label": "Enable output of recent subreddit comment counts",
+                        "defaultValue": false
+                    },
+                    "enableRecentSubredditPosts": {
+                        "type": "boolean",
+                        "label": "Enable output of recent subreddit post counts",
+                        "defaultValue": false
+                    },
+                    "recentSubredditCommentsDays": {
+                        "type": "number",
+                        "label": "How many days to include data for",
+                        "defaultValue": 28
+                    }
+                }
+            },
+            "group_ProportionOfSelfComments": {
+                "type": "group",
+                "label": "Proportion of self-comments settings",
+                "fields": {
+                    "includeProportionOfSelfComments": {
+                        "type": "boolean",
+                        "label": "Include proportion of self-comments in summary",
+                        "defaultValue": false
+                    }
+                }
+            },
+            "group_RecentComments": {
+                "type": "group",
+                "label": "Recent comment activity in your subreddit",
+                "fields": {
+                    "includeRecentComments": {
+                        "type": "select",
+                        "label": "Include recent comments in summary",
+                        "options": [
+                            { "label": "None", "value": "none" },
+                            { "label": "Visible and Removed comments", "value": "all" },
+                            { "label": "Removed comments only", "value": "removed" }
+                        ],
+                        "defaultValue": "removed",
+                        "validationEndpoint": "/internal/validators/select-field-has-option-chosen"
+                    },
+                    "numberOfCommentsToInclude": {
+                        "type": "number",
+                        "label": "Number of recent comments to include",
+                        "defaultValue": 3,
+                        "validationEndpoint": "/internal/validators/numeric-field-in-range-0-10"
+                    }
+                }
+            },
+            "group_RecentPosts": {
+                "type": "group",
+                "label": "Recent post activity in your subreddit",
+                "fields": {
+                    "includeRecentPosts": {
+                        "type": "select",
+                        "label": "Include recent posts in summary",
+                        "options": [
+                            { "label": "None", "value": "none" },
+                            { "label": "Visible and Removed posts", "value": "all" },
+                            { "label": "Removed posts only", "value": "removed" }
+                        ],
+                        "defaultValue": "none",
+                        "validationEndpoint": "/internal/validators/select-field-has-option-chosen"
+                    },
+                    "modsToIgnoreRemovalsFrom": {
+                        "type": "string",
+                        "label": "Moderators to ignore removals from if 'recent posts' option is 'Removed only'",
+                        "helpText": "Comma separated, not case sensitive"
+                    },
+                    "numberOfPostsToInclude": {
+                        "type": "number",
+                        "label": "Number of recent posts to include",
+                        "defaultValue": 3,
+                        "validationEndpoint": "/internal/validators/numeric-field-in-range-0-10"
+                    }
+                }
+            },
+            "group_ModNotes": {
+                "type": "group",
+                "label": "Mod Notes",
+                "fields": {
+                    "includeNativeNotes": {
+                        "type": "boolean",
+                        "label": "Include native mod notes",
+                        "defaultValue": false
+                    },
+                    "includeToolboxNotes": {
+                        "type": "boolean",
+                        "label": "Include Toolbox mod notes",
+                        "defaultValue": false
+                    }
+                }
+            },
+            "group_ModLog": {
+                "type": "group",
+                "label": "Mod Log settings",
+                "fields": {
+                    "enableModLog": {
+                        "type": "boolean",
+                        "label": "Enable mod log entries in the summary",
+                        "defaultValue": false
+                    },
+                    "modLogEntries": {
+                        "type": "number",
+                        "label": "Number of mod log entries to include",
+                        "defaultValue": 5,
+                        "validationEndpoint": "/internal/validators/numeric-field-in-range-1-10"
+                    }
+                }
+            },
+            "group_TopPostsByKarma": {
+                "type": "group",
+                "label": "Top Posts by Karma settings",
+                "helpText": "Includes the top posts by karma from any subreddit in the summary.",
+                "fields": {
+                    "enableTopPostsByKarma": {
+                        "type": "boolean",
+                        "label": "Enable top posts by karma in the summary",
+                        "defaultValue": false
+                    },
+                    "topPostsByKarmaTimeFrameInMonths": {
+                        "type": "number",
+                        "label": "Time frame in months",
+                        "defaultValue": 6
+                    },
+                    "topPostsByKarmaEntries": {
+                        "type": "number",
+                        "label": "Number of top posts by karma to include",
+                        "helpText": "Note: This app can only look back on the user's most recent 1000 posts.",
+                        "defaultValue": 5,
+                        "validationEndpoint": "/internal/validators/numeric-field-in-range-1-10"
+                    }
+                }
+            },
+            "group_ShadowbanInfo": {
+                "type": "group",
+                "label": "Shadowban info settings",
+                "fields": {
+                    "enableShadowbanOutput": {
+                        "type": "boolean",
+                        "label": "If user is shadowbanned, create a basic summary explaining this",
+                        "defaultValue": true
+                    }
+                }
+            },
+            "group_GeneralSettings": {
+                "type": "group",
+                "label": "General settings",
+                "fields": {
+                    "placeholderForStartOfSummary": {
+                        "type": "string",
+                        "label": "Text for start of summary",
+                        "helpText": "Leave blank to disable. Placeholder supported: {{username}}",
+                        "defaultValue": "Possible relevant information for /u/{{username}}:"
+                    },
+                    "copyOPAfterSummary": {
+                        "type": "boolean",
+                        "label": "Copy initial message as new message after summary",
+                        "helpText": "Helps make the preview of modmails more useful by allowing you to see the initial message text. Created on incoming modmail only.",
+                        "defaultValue": false
+                    },
+                    "delaySendAfterBan": {
+                        "type": "boolean",
+                        "label": "Delay before adding summary on outgoing modmails",
+                        "helpText": "If the summary is added too soon after banning a user, 'Recently removed comments' may not include comments removed around the time of a ban. Enable this option to wait before adding summary.",
+                        "defaultValue": false
+                    },
+                    "delaySendAfterOtherModmails": {
+                        "type": "boolean",
+                        "label": "Delay before adding summary on incoming modmails",
+                        "defaultValue": false
+                    },
+                    "createSummaryOutgoing": {
+                        "type": "boolean",
+                        "label": "Create modmail summary on outgoing modmails",
+                        "helpText": "This includes automated outgoing modmail, such as ban messages, Approved User notifications and more. Summaries relate to the recipient, not the mod in these cases",
+                        "defaultValue": true
+                    },
+                    "createSummaryForModerators": {
+                        "type": "boolean",
+                        "label": "Create modmail summary when receiving modmail from subreddit moderators",
+                        "defaultValue": false
+                    },
+                    "createSummaryForAdmins": {
+                        "type": "boolean",
+                        "label": "Create modmail summary when receiving modmail from admins",
+                        "defaultValue": false
+                    },
+                    "excludeUsersByFlair": {
+                        "type": "paragraph",
+                        "label": "Do not create summaries for users with these flairs",
+                        "helpText": "One per line, not case sensitive. Leave blank to disable.",
+                        "defaultValue": ""
+                    },
+                    "usernamesToIgnore": {
+                        "type": "string",
+                        "label": "Do not create summaries for these users",
+                        "helpText": "Comma-separated, not case sensitive",
+                        "defaultValue": "AutoModerator,ModSupportBot"
+                    },
+                    "localeForDateOutput": {
+                        "type": "select",
+                        "label": "Format for date output",
+                        "options": [
+                            { "value": "en-GB", "label": "date/month/year" },
+                            { "value": "en-US", "label": "month/date/year" },
+                            { "value": "ja-JP", "label": "year/month/date" }
+                        ],
+                        "defaultValue": "en-US",
+                        "validationEndpoint": "/internal/validators/select-field-has-option-chosen"
+                    },
+                    "headingFormatting": {
+                        "type": "select",
+                        "label": "Format for headings",
+                        "options": [
+                            { "value": "bold", "label": "Bold" },
+                            { "value": "italic", "label": "Italic" },
+                            { "value": "underline", "label": "Normal text" }
+                        ],
+                        "defaultValue": "bold",
+                        "validationEndpoint": "/internal/validators/select-field-has-option-chosen"
+                    },
+                    "enableUserSummaryCommand": {
+                        "type": "boolean",
+                        "label": "Enable !usersummary command",
+                        "helpText": "This command can be used in modmail to generate a summary on demand for a user, e.g. if some time has passed since the initial summary was generated.",
+                        "defaultValue": true
+                    }
+                }
+            }
+        },
+        "global": {
+            "monitoringSubreddit": {
+                "type": "string",
+                "label": "Monitoring Subreddit",
+                "helpText": "The name of a subreddit (omitting the leading /r/) that half hourly monitoring jobs will run on"
+            },
+            "monitoringWebhook": {
+                "type": "string",
+                "label": "Monitoring Webhook",
+                "helpText": "Webhook to send uptime alerts to"
+            }
+        }
+    },
+    "triggers": {
+        "onAppInstall": "/internal/triggers/app-install-or-upgrade",
+        "onAppUpgrade": "/internal/triggers/app-install-or-upgrade",
+        "onModMail": "/internal/triggers/modmail"
+    },
+    "scheduler": {
+        "tasks": {
+            "checkIfAppIsWorking": "/internal/tasks/check-if-app-is-working",
+            "sendDelayedSummary": "/internal/tasks/send-delayed-summary"
+        }
+    }
+}
