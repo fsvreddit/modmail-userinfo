@@ -7,6 +7,12 @@ export const handleNumberBetween0And10 = async (c: Context) => {
     return c.json<SettingsValidationResponse>(isNumberInRange(value, 0, 10), 200);
 };
 
+export const handleNumberBetween1And10 = async (c: Context) => {
+    const { value } = await c.req.json<SettingsValidationRequest<number>>();
+
+    return c.json<SettingsValidationResponse>(isNumberInRange(value, 1, 10), 200);
+};
+
 export const handleNumberBetween0And100 = async (c: Context) => {
     const { value } = await c.req.json<SettingsValidationRequest<number>>();
 
