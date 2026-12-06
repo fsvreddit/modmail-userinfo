@@ -9,7 +9,7 @@ export type SendDelayedSummaryJobData = {
     conversationId: string;
 };
 
-export const handleSendDelayedSummaryJob = async (c: Context): Promise<Response> => {
+export const handleSendDelayedSummaryJob = async (c: Context) => {
     const event = await c.req.json<TaskRequest<SendDelayedSummaryJobData>>();
 
     if (await hasEventBeenHandled(`job:${event.data.jobGuid}`, { expiration: addHours(new Date(), 1) })) {

@@ -15,7 +15,7 @@ function getSortedMessages (conversation: ConversationData): MessageData[] {
     });
 }
 
-export const onModMail = async (c: Context): Promise<Response> => {
+export const onModMail = async (c: Context) => {
     const event = await c.req.json<OnModMailRequest>();
 
     if (!event.messageAuthor || event.messageAuthor.name === context.appSlug) {

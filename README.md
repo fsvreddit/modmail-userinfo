@@ -36,40 +36,6 @@ This app is open source. [You can find the code on GitHub here](https://github.c
 
 For earlier versions, please see the [full changelog](https://github.com/fsvreddit/modmail-userinfo/blob/main/changelog.md).
 
-### v1.9.0
+### v1.9.1
 
-* Update to latest Dev Platform version, no user facing changes
-
-### v1.8.1
-
-* Prevent a rare situation where a summary may send automatically in response to a later message in the conversation
-
-### v1.8.0
-
-* Add option to include recent mod log entries in output
-* Add option to include the user's top posts by karma in the output
-* Add option to exclude users with configured flairs
-* Add option to include the proportion of self comments (comments on a user's own post) in the output
-* Prevent duplicate messages from sending due to a rare issue on the Dev Platform
-* Add !usersummary command
-
-### v1.7.1
-
-* Mitigate against duplicate actions if the Developer Platform is having issues
-
-### v1.7.0
-
-* Add subreddit-specific karma to output. This is disabled by default but can be turned on if you wish.
-
-### v1.6.9
-
-* Allow headers to be formatted as desired - default is bold, but also supports italics and plain text.
-
-### v1.6.8
-
-* Fix formatting of mod notes (removed extra * character)
-
-### v1.6.7
-
-* Add option to include a user's bio text in output
-* Add option to include social links in output
+* Fixed an issue that prevented settings from saving. Thanks to DTC-apps on GitHub for their [bug fix](https://github.com/fsvreddit/modmail-userinfo/pull/36).

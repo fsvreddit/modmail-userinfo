@@ -386,9 +386,9 @@
         }
     },
     "triggers": {
-        "onAppInstall": "/internal/triggers/app-install-or-upgrade",
-        "onAppUpgrade": "/internal/triggers/app-install-or-upgrade",
-        "onModMail": "/internal/triggers/modmail"
+        "onAppInstall": "/internal/triggers/on-app-install",
+        "onAppUpgrade": "/internal/triggers/on-app-upgrade",
+        "onModMail": "/internal/triggers/on-modmail"
     },
     "scheduler": {
         "tasks": {
